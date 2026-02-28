@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bitcoin Price Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(0, 0, 0, 0.6);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        nav h2 {
+            color: #00f2fe;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00f2fe;
+        }
+
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* Home Section */
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            width: 300px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        /* Amazing Button */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #00f2fe;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #00f2fe;
+        }
+
+        /* About Section */
+        #about {
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            color: black;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>BitcoinAI</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Bitcoin Price Category Prediction</h1>
+
+        <div class="form-box">
+            <form action="{{ url_for('predict_datapoints') }}" method="POST">
+
+                <input type="number" step="any" name="Open" placeholder="Open Price" required>
+                <input type="number" step="any" name="High" placeholder="High Price" required>
+                <input type="number" step="any" name="Low" placeholder="Low Price" required>
+                <input type="number" step="any" name="Close" placeholder="Close Price" required>
+                <input type="number" step="any" name="Volume" placeholder="Volume" required>
+
+                <button type="submit" class="btn">Predict Now 🚀</button>
+            </form>
+
+            <h2>{{ results }}</h2>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h1>About This Project</h1>
+        <p>
+            The Bitcoin Price Prediction System is a Machine Learning based web application designed to analyze historical
+            cryptocurrency market data and predict the future price category of Bitcoin. This project aims to demonstrate how data
+            science and predictive analytics can be applied to financial markets to assist users in understanding potential price
+            movements.
+            
+            Bitcoin is one of the most volatile digital assets in the world. Its price changes rapidly due to various factors such
+            as market demand, investor sentiment, trading volume, global economic conditions, and market news. Because of this
+            volatility, predicting Bitcoin’s price behavior is both challenging and important. This project focuses on building a
+            predictive model that learns from past market trends and generates an output based on user-provided inputs.
+            
+            The system takes five key market indicators as input:
+            
+            Open Price – The price at which Bitcoin opened during a trading session
+            
+            High Price – The highest price reached during that session
+            
+            Low Price – The lowest price recorded
+            
+            Close Price – The final trading price
+            
+            Volume – The total number of Bitcoins traded during that session
+            
+            These parameters are commonly used in financial analysis and technical trading strategies. By analyzing the
+            relationships between these features, the Machine Learning model identifies patterns in price movements.
+            
+            The core of this project is a trained predictive model developed using supervised learning algorithms. The model is
+            trained on historical Bitcoin dataset where it learns how price categories behave under different market conditions.
+            Once trained, the model can classify or predict whether the price movement indicates a potential upward trend, downward
+            trend, or stable market condition.
+            
+            This project not only demonstrates predictive modeling but also showcases full-stack integration. The front-end is built
+            using HTML and CSS to provide an interactive and user-friendly interface. The backend is developed using Flask (Python
+            framework), which handles user inputs, processes data, loads the trained model, and returns predictions in real-time.
+            
+            The goal of this system is educational and analytical. It helps users understand how financial data can be transformed
+            into meaningful insights using Machine Learning techniques. It is important to note that this project is not intended to
+            provide financial advice or guarantee investment returns. Cryptocurrency markets are highly unpredictable, and
+            predictions are based on historical patterns, not certainty.
+            
+            Key Objectives of the Project:
+            
+            To apply Machine Learning in real-world financial forecasting
+            
+            To understand feature engineering in cryptocurrency datasets
+            
+            To implement model deployment using Flask
+            
+            To build an interactive prediction web application
+            
+            To demonstrate data-driven decision-making concepts
+            
+            In conclusion, the Bitcoin Price Prediction project represents a combination of Data Science, Machine Learning, and Web
+            Development. It provides practical exposure to predictive analytics in cryptocurrency markets and helps bridge the gap
+            between theoretical knowledge and real-world application.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h1>Contact Us</h1>
+        <div class="contact-box">
+            <p>Email: sharmaarchit887@gmail.com.com</p>
+            <p>Phone: +91 8077233968</p>
+            <p>Location: India</p>
+        </div>
+    </section>
+
+</body>
+
+</html>
